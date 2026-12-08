@@ -1,0 +1,186 @@
+{
+    "casos": [
+        {
+            "id": 1,
+            "nome": "Demonstracao valida 1 - Eliminacao da conjuncao e Modus Ponens",
+            "descricao": "Extrai Q de (P&Q) por Eliminacao da conjuncao e conclui R por Modus Ponens.",
+            "axiomas": [
+                "(P&Q)",
+                "Q->R"
+            ],
+            "objetivo": "R",
+            "limite_etapas": 3,
+            "limite_estados": 1000,
+            "sequencia": [
+                "Q",
+                "R"
+            ]
+        },
+        {
+            "id": 2,
+            "nome": "Demonstracao valida 2 - Encadeamento e Introducao da conjuncao",
+            "descricao": "Demonstra Q e R por Modus Ponens e combina R com P para concluir (R&P).",
+            "axiomas": [
+                "P",
+                "P->Q",
+                "Q->R"
+            ],
+            "objetivo": "(R&P)",
+            "limite_etapas": 4,
+            "limite_estados": 3000,
+            "sequencia": [
+                "Q",
+                "R",
+                "(R&P)"
+            ]
+        },
+        {
+            "id": 3,
+            "nome": "Demonstracao invalida - Falacia da afirmacao do consequente",
+            "descricao": "Tenta concluir P a partir de Q e P->Q, o que nenhuma regra do sistema autoriza.",
+            "axiomas": [
+                "Q",
+                "P->Q"
+            ],
+            "objetivo": "P",
+            "limite_etapas": 3,
+            "limite_estados": 1000,
+            "sequencia": [
+                "P"
+            ]
+        },
+        {
+            "id": 4,
+            "nome": "Limite insuficiente - Proposicao demonstravel em 3 etapas com limite 2",
+            "descricao": "S e derivavel em 3 etapas (Q, R, S), mas o limite de 2 etapas impede a busca de alcancar a prova.",
+            "axiomas": [
+                "P",
+                "P->Q",
+                "Q->R",
+                "R->S"
+            ],
+            "objetivo": "S",
+            "limite_etapas": 2,
+            "limite_estados": 3000,
+            "sequencia": []
+        }
+    ],
+    "modelos": [
+        {
+            "nome": "Modelo 1 - Valida: Modus Ponens direto",
+            "descricao": "Demonstra Q em uma etapa a partir de P e P->Q.",
+            "axiomas": [
+                "P",
+                "P->Q"
+            ],
+            "objetivo": "Q",
+            "limite_etapas": 3,
+            "limite_estados": 1000,
+            "sequencia": [
+                "Q"
+            ]
+        },
+        {
+            "nome": "Modelo 2 - Valida: Modus Ponens encadeado",
+            "descricao": "Demonstra R passando primeiro por Q.",
+            "axiomas": [
+                "P",
+                "P->Q",
+                "Q->R"
+            ],
+            "objetivo": "R",
+            "limite_etapas": 4,
+            "limite_estados": 2000,
+            "sequencia": [
+                "Q",
+                "R"
+            ]
+        },
+        {
+            "nome": "Modelo 3 - Valida: Introducao da conjuncao (ordem invertida)",
+            "descricao": "Demonstra (S&P) combinando os axiomas P e S.",
+            "axiomas": [
+                "P",
+                "S"
+            ],
+            "objetivo": "(S&P)",
+            "limite_etapas": 2,
+            "limite_estados": 500,
+            "sequencia": [
+                "(S&P)"
+            ]
+        },
+        {
+            "nome": "Modelo 4 - Valida: Eliminacao da conjuncao + Modus Ponens",
+            "descricao": "Extrai Q de (P&Q) e usa Q->R para concluir R.",
+            "axiomas": [
+                "(P&Q)",
+                "Q->R"
+            ],
+            "objetivo": "R",
+            "limite_etapas": 3,
+            "limite_estados": 1000,
+            "sequencia": [
+                "Q",
+                "R"
+            ]
+        },
+        {
+            "nome": "Modelo 5 - Invalida: Falacia da afirmacao do consequente",
+            "descricao": "Tenta concluir P a partir de Q e P->Q sem justificativa valida.",
+            "axiomas": [
+                "Q",
+                "P->Q"
+            ],
+            "objetivo": "P",
+            "limite_etapas": 3,
+            "limite_estados": 1000,
+            "sequencia": [
+                "P"
+            ]
+        },
+        {
+            "nome": "Modelo 6 - Invalida: Etapas validas sem atingir o objetivo",
+            "descricao": "A sequencia prova Q corretamente, mas para antes de demonstrar o objetivo R.",
+            "axiomas": [
+                "P",
+                "P->Q",
+                "Q->R"
+            ],
+            "objetivo": "R",
+            "limite_etapas": 3,
+            "limite_estados": 1000,
+            "sequencia": [
+                "Q"
+            ]
+        },
+        {
+            "nome": "Modelo 7 - Busca limitada: Demonstravel em 3 etapas, limite configurado em 2",
+            "descricao": "Mostra que nao encontrar demonstracao dentro do limite nao prova que a formula seja indemonstravel.",
+            "axiomas": [
+                "P",
+                "P->Q",
+                "Q->R",
+                "R->S"
+            ],
+            "objetivo": "S",
+            "limite_etapas": 2,
+            "limite_estados": 3000,
+            "sequencia": []
+        },
+        {
+            "nome": "Modelo 8 - Busca sem prova: Proposicao nao derivavel no sistema",
+            "descricao": "Procura T, que nao pode ser derivado dos axiomas P e P->Q com as regras disponiveis.",
+            "axiomas": [
+                "P",
+                "P->Q"
+            ],
+            "objetivo": "T",
+            "limite_etapas": 3,
+            "limite_estados": 1000,
+            "sequencia": [
+                "T"
+            ]
+        }
+    ]
+}
